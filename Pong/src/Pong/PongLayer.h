@@ -15,6 +15,7 @@ namespace Pong {
 		void OnRender() override;
 		void OnEvent(Engine::Event& e) override;
 	private:
+		Engine::OrthographicCamera m_Camera;
 	};
 
 }

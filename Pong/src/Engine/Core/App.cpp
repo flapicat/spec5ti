@@ -1,6 +1,6 @@
 #include "App.h"
 
-#include <glad/glad.h>
+#include "../Renderer/Renderer.h"
 
 namespace Engine {
 	App* App::s_Instance = nullptr;
@@ -12,10 +12,12 @@ namespace Engine {
 		std::string title = "Pong";
 		m_Window = std::make_unique<Window>(width,height,title);
 		m_Window->SetEventCallback([this](Event& e) {OnEvent(e); });
+
+		Renderer::Init();
 	}
 
 	App::~App(){
-	
+		Renderer::Shutdown();
 	}
 
 	void App::Run(){
@@ -25,8 +27,9 @@ namespace Engine {
 			TimeStep timeStep = time - m_LastFrame;
 			m_LastFrame = time;
 
-			glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-			glClear(GL_COLOR_BUFFER_BIT);
+			Renderer::ResetStats();
+			Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1.0f });
+			Renderer::Clear();
 
 			for (auto& layer : m_LayerStack) {
 				layer->OnUpdate(timeStep);
