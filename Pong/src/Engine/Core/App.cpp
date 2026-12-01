@@ -12,6 +12,7 @@ namespace Engine {
 		std::string title = "Pong";
 		m_Window = std::make_unique<Window>(width,height,title);
 		m_Window->SetEventCallback([this](Event& e) {OnEvent(e); });
+		m_Window->CenterWindow();
 
 		Renderer::Init();
 	}

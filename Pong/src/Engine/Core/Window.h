@@ -21,9 +21,11 @@ namespace Engine {
 		inline uint32_t GetWidth() const { return m_Width; }
 		inline uint32_t GetHeight() const { return m_Height; }
 
+		inline float GetAspectRatio() const { return m_AspectRatio; }
 
 		void SetWindowPosition(uint32_t x, uint32_t y);
 		void SetWindowPosition(const glm::vec2& pos);
+		void CenterWindow();
 		glm::vec2 GetWindowPosition() const;
 		glm::vec2 GetMonitorSize() const;
 		void SetEventCallback(const std::function<void(Event&)>& callback) { m_EvCallback = callback; }
@@ -32,5 +34,6 @@ namespace Engine {
 		uint32_t m_Width = 0;
 		uint32_t m_Height = 0;
 		std::function<void(Event&)> m_EvCallback;
+		float m_AspectRatio = 0;
 	};
 }

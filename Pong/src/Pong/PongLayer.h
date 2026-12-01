@@ -1,6 +1,8 @@
 #pragma once
 #include "Engine/Engine.h"
 
+#include "Paddle.h"
+
 namespace Pong {
 
 	class PongLayer : public Engine::Layer
@@ -16,6 +18,8 @@ namespace Pong {
 		void OnEvent(Engine::Event& e) override;
 	private:
 		Engine::OrthographicCamera m_Camera;
+		Paddle m_Player1;
+		Paddle m_Player2;
 	};
 
 }

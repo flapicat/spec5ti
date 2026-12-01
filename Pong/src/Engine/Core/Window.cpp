@@ -18,6 +18,7 @@ namespace Engine {
 	void Window::InitWindow(uint32_t width, uint32_t height, const std::string& title) {
 		m_Width = width;
 		m_Height = height;
+		m_AspectRatio = (float)m_Width / (float)m_Height;
 
 		glfwSetErrorCallback([](int code, const char* description) {
 			LOG_ERROR("GLFW error 0x{:X}: {}", code, description);
@@ -72,6 +73,7 @@ namespace Engine {
 			win->m_Width = width;
 			win->m_Height = height;
 			win->m_EvCallback(event);
+			win->m_AspectRatio = (float)win->m_Width / (float)win->m_Height;
 			});
 
 		glfwSetKeyCallback(m_Window, [](GLFWwindow* window, int key, int scancode, int action, int mods)
@@ -118,6 +120,19 @@ namespace Engine {
 	void Window::SetWindowPosition(const glm::vec2& pos)
 	{
 		glfwSetWindowPos(m_Window, pos.x - m_Width / 2, pos.y - m_Height / 2);
+	}
+
+	void Window::CenterWindow()
+	{
+		GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+		const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+		int monitorX, monitorY;
+		glfwGetMonitorPos(monitor, &monitorX, &monitorY);
+
+		int x = monitorX + (mode->width - m_Width) / 2;
+		int y = monitorY + (mode->height - m_Height) / 2;
+
+		glfwSetWindowPos(m_Window, x, y);
 	}
 
 	glm::vec2 Window::GetWindowPosition() const

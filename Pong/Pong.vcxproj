@@ -97,6 +97,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\Pong\Paddle.h" />
     <ClInclude Include="src\Engine\Core\App.h" />
     <ClInclude Include="src\Engine\Core\Input.h" />
     <ClInclude Include="src\Engine\Core\Keys.h" />
@@ -120,6 +121,7 @@
     <ClInclude Include="src\Pong\PongLayer.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\Pong\Paddle.cpp" />
     <ClCompile Include="src\Engine\Core\App.cpp" />
     <ClCompile Include="src\Engine\Core\Input.cpp" />
     <ClCompile Include="src\Engine\Core\LayerStack.cpp" />
