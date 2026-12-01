@@ -79,6 +79,7 @@ namespace Engine
 	{
 		s_Data = std::make_unique<RendererData>();
 
+		glEnable(GL_DEPTH_TEST);
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
@@ -132,7 +133,7 @@ namespace Engine
 
 	void Renderer::Clear()
 	{
-		glClear(GL_COLOR_BUFFER_BIT);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	}
 
 	void Renderer::BeginScene(const OrthographicCamera& camera)

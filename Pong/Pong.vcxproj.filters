@@ -82,6 +82,7 @@
       <Filter>Pong</Filter>
     </ClInclude>
     <ClInclude Include="src\Pong\Paddle.h" />
+    <ClInclude Include="src\Pong\Ball.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Engine\Core\App.cpp">
@@ -124,5 +125,6 @@
       <Filter>Pong</Filter>
     </ClCompile>
     <ClCompile Include="src\Pong\Paddle.cpp" />
+    <ClCompile Include="src\Pong\Ball.cpp" />
   </ItemGroup>
 </Project>
